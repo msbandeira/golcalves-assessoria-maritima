@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Gonçalves Assessoria Marítima e Despachante Náutico. Registro, transferência, habilitação e regularização de embarcações com agilidade e segurança." />
+    <title>Gonçalves | Assessoria Marítima</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #081a33;
+            --navy2: #0e2748;
+            --gold: #c8a25d;
+            --white: #ffffff;
+            --gray: #eef2f7;
+            --text: #1a1a1a;
+            --shadow: 0 10px 35px rgba(0, 0, 0, .12);
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(8, 26, 51, .92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .logo-mark {
+            width: 70px;
+            height: 70px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            
+        }
+
+        .logo-mark-r {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            
+        }
+
+        .logo-text strong {
+            display: block;
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            opacity: .8;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: .3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), #e5c17e);
+            color: #081a33;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, .35);
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: #081a33;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 150px 0 90px;
+            background:
+                linear-gradient(rgba(6, 18, 37, .78), rgba(6, 18, 37, .78)),
+                url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=80') center/cover;
+            color: #fff;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 999px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            color: #f3d7a0;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 620px;
+            opacity: .92;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 34px;
+        }
+
+        .hero-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        .hero-list div {
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, .06);
+            border-radius: 12px;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .08);
+            padding: 28px;
+            border-radius: var(--radius);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .hero-card small {
+            display: block;
+            opacity: .8;
+            margin-bottom: 20px;
+        }
+
+        .hero-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .hero-form input,
+        .hero-form select {
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 50px;
+        }
+
+        .section-title span {
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            font-family: 'Cinzel', serif;
+            margin: 10px 0 16px;
+            color: var(--navy);
+        }
+
+        .section-title p {
+            color: #555;
+            font-size: 17px;
+        }
+
+        /* CARDS */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(200, 162, 93, .14);
+            color: var(--gold);
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--navy);
+        }
+
+        .card p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: var(--gray);
+        }
+
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-box {
+            background: #fff;
+            padding: 34px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .about ul {
+            list-style: none;
+            margin-top: 18px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .about li::before {
+            content: "✔ ";
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--navy), var(--navy2));
+            color: #fff;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 44px;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 18px;
+        }
+
+        .cta p {
+            max-width: 720px;
+            margin: 0 auto 28px;
+            opacity: .9;
+            font-size: 18px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid #ddd;
+            padding: 18px 0;
+        }
+
+        .faq-q {
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .faq-a {
+            display: none;
+            padding-top: 10px;
+            color: #555;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #07162b;
+            color: #fff;
+            padding: 60px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        footer h4 {
+            margin-bottom: 14px;
+            color: #f0d39a;
+        }
+
+        footer ul {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .copy {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            font-size: 14px;
+            opacity: .7;
+            text-align: center;
+        }
+
+        /* FLOAT BUTTON */
+        .whatsapp {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #25d366;
+            color: #fff;
+            font-size: 28px;
+            box-shadow: var(--shadow);
+            z-index: 999;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:980px) {
+
+            .hero-grid,
+            .about-wrap,
+            .grid-3,
+            .grid-4,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .section-title h2,
+            .cta h2 {
+                font-size: 34px;
+            }
+
+            nav {
+                position: fixed;
+                top: 81px;
+                left: -100%;
+                width: 100%;
+                background: var(--navy);
+                padding: 25px;
+                transition: .3s;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .desktop-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+
+            <a href="#" class="logo">
+                <div class="logo-mark"><img src='logo_cinza_SO-removebg-preview.png'></div>
+                <div class="logo-text">
+                    <strong>GONÇALVES</strong>
+                    <span>ASSESSORIA MARÍTIMA</span>
+                </div>
+                <div class="logo-mark-r"><img src='logo_SEU_G-removebg-preview.png'></div>
+            </a>
+
+            <nav id="menu">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://wa.me/5521970399658" class="btn btn-primary desktop-btn">Solicitar Atendimento</a>
+
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="container hero-grid">
+
+            <div>
+                <div class="badge">Especialistas em Documentação Náutica</div>
+
+                <h1>Sua embarcação regularizada com rapidez e segurança.</h1>
+
+                <p>
+                    Registro, transferência, habilitação, alteração cadastral e toda burocracia resolvida por quem
+                    realmente entende do setor náutico.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="https://wa.me/5521970399658" class="btn btn-primary">Falar no WhatsApp</a>
+                    <a href="#servicos" class="btn btn-outline">Ver Serviços</a>
+                </div>
+
+                <div class="hero-list">
+                    <div>✔ Atendimento Humanizado</div>
+                    <div>✔ Processos Ágeis</div>
+                    <div>✔ Segurança Jurídica</div>
+                    <div>✔ Suporte Completo</div>
+                </div>
+            </div>
+            <!-- FORMULARIO  -->
+            <div class="hero-card">
+                <h3>Solicite uma análise rápida</h3>
+                <small>Receba orientação personalizada</small>
+
+                <form class="hero-form">
+                    <input type="text" placeholder="Seu nome">
+                    <input type="tel" placeholder="WhatsApp">
+                    <select>
+                        <option>Serviço desejado</option>
+                        <option>Registro</option>
+                        <option>Transferência</option>
+                        <option>Habilitação</option>
+                        <option>Outro</option>
+                    </select>
+                    <button class="btn btn-primary">Quero Atendimento</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+        <div class="container">
+
+            <div class="section-title">
+                <span>Serviços</span>
+                <h2>Soluções completas para sua vida náutica</h2>
+                <p>Regularização documental com atendimento premium.</p>
+            </div>
+
+            <div class="grid-3">
+
+                <div class="card">
+                    <div class="icon">📄</div>
+                    <h3>Registro de Embarcação</h3>
+                    <p>Regularize corretamente sua embarcação e navegue tranquilo.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🤝</div>
+                    <h3>Transferência</h3>
+                    <p>Compra e venda com total segurança documental.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🪪</div>
+                    <h3>Renovação / 2ª Via</h3>
+                    <p>Documentação atualizada sem complicação.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">⚙️</div>
+                    <h3>Troca de Características</h3>
+                    <p>Alterações técnicas devidamente regularizadas.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🧭</div>
+                    <h3>Inscrição Amador</h3>
+                    <p>Seu primeiro passo legal para navegar.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">⭐</div>
+                    <h3>Consultoria Especializada</h3>
+                    <p>Análise estratégica para casos específicos.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+        <div class="container about-wrap">
+
+            <div>
+                <div class="section-title" style="text-align:left;margin:0 0 25px 0;">
+                    <span>Sobre</span>
+                    <h2>Tradição, confiança e atendimento real.</h2>
+                    <p>Você aproveita o mar. Nós cuidamos da burocracia.</p>
+                </div>
+
+                <p>
+                    A Gonçalves Assessoria Marítima atua ajudando proprietários, compradores e profissionais do setor
+                    náutico a resolver processos com clareza, rapidez e segurança.
+                </p>
+
+                <ul>
+                    <li>Atendimento personalizado</li>
+                    <li>Experiência prática no setor</li>
+                    <li>Agilidade e acompanhamento</li>
+                    <li>Comunicação direta e clara</li>
+                </ul>
+            </div>
+
+            <div class="about-box">
+                <h3 style="font-size:28px;color:var(--navy);margin-bottom:12px;">Por que nos escolher?</h3>
+                <p>
+                    Porque seu tempo vale mais do que filas, exigências confusas e retrabalho.
+                </p>
+                <br>
+                <p>
+                    Nossa missão é transformar burocracia em tranquilidade.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <span>Benefícios</span>
+                <h2>Mais tranquilidade. Menos dor de cabeça.</h2>
+            </div>
+
+            <div class="grid-4">
+
+                <div class="card">
+                    <h3>Economia de Tempo</h3>
+                    <p>Delegue toda burocracia.</p>
+                </div>
+                <div class="card">
+                    <h3>Segurança</h3>
+                    <p>Processos feitos corretamente.</p>
+                </div>
+                <div class="card">
+                    <h3>Clareza</h3>
+                    <p>Você acompanha cada etapa.</p>
+                </div>
+                <div class="card">
+                    <h3>Liberdade</h3>
+                    <p>Foque em navegar.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Resolva sua documentação hoje.</h2>
+            <p>Fale agora com a Gonçalves Assessoria Marítima e receba atendimento rápido e especializado.</p>
+            <a href="https://wa.me/5521970399658" class="btn btn-primary">Chamar no WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-title">
+                <span>Dúvidas Frequentes</span>
+                <h2>Perguntas comuns</h2>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">Quanto tempo leva? <span>+</span></div>
+                <div class="faq-a">Depende do tipo de processo e documentos disponíveis.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">Atendem online? <span>+</span></div>
+                <div class="faq-a">Sim. Grande parte do atendimento pode ser digital.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">Posso comprar barco sem análise documental? <span>+</span></div>
+                <div class="faq-a">Pode, mas o ideal é validar tudo antes. Nós ajudamos nisso.</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contato">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+                    <div class="logo" style="margin-bottom:16px;">
+                        <div class="logo-mark">⚓</div>
+                        <div class="logo-text">
+                            <strong>GONÇALVES</strong>
+                            <span>ASSESSORIA MARÍTIMA</span>
+                        </div>
+                    </div>
+
+                    <p>Sua navegação começa com segurança documental.</p>
+                </div>
+
+                <div>
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Contato</h4>
+                    <ul>
+                        <li>WhatsApp: (21) 97039-9658</li>
+                        <li>Instagram: @goncalvesdespachantenautico</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="copy">
+                © 2026 Gonçalves Assessoria Marítima — Todos os direitos reservados.
+            </div>
+
+        </div>
+    </footer>
+
+    <a class="whatsapp" href="https://wa.me/5521970399658">✆</a>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('menu').classList.toggle('active');
+        }
+
+        document.querySelectorAll('.faq-q').forEach(item => {
+            item.addEventListener('click', () => {
+                const answer = item.nextElementSibling;
+                answer.style.display =
+                    answer.style.display === 'block' ? 'none' : 'block';
+            });
+        });
+    </script>
+
+</body>
+
+</html>
